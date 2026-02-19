@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pitch Bingo | FY27 Global Revenue Summit</title>
+    <title>Pitch Bingo | FY27 Revenue Summit | v5</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=DM+Mono:wght@500&display=swap');
 
@@ -149,33 +149,57 @@
             font-weight: 700;
         }
 
-        .pitch-step {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-
-        .pitch-step:last-child { margin-bottom: 0; }
-
-        .step-num {
-            width: 22px; height: 22px;
-            background: var(--pink);
-            border-radius: 50%;
-            font-size: 11px;
-            font-weight: 800;
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0;
-            margin-top: 1px;
-        }
-
-        .pitch-step p {
-            font-size: 13px;
-            line-height: 1.5;
-            color: #ccc;
-        }
-
         .pitch-step strong { color: #fff; }
+
+        .pitch-oneliner {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #fff;
+            font-style: italic;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .pillars-card {
+            margin-top: 14px;
+            max-width: 340px;
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .pillars-card h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--pink);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .pillar {
+            border-radius: 10px;
+            padding: 14px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .pillar span {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4;
+        }
 
         /* ── GAME SCREEN ── */
         #game-screen { display: none; padding: 0 0 40px; }
@@ -331,18 +355,18 @@
         }
 
         .cell-text {
-            font-size: 8.5px;
-            font-weight: 600;
+            font-size: 11px;
+            font-weight: 700;
             text-align: center;
-            line-height: 1.3;
+            line-height: 1.35;
             color: #ddd;
         }
 
-        .bingo-cell.free .cell-text { color: #fff; font-weight: 800; font-size: 10px; }
+        .bingo-cell.free .cell-text { color: #fff; font-weight: 800; font-size: 12px; }
         .bingo-cell.marked .cell-text { color: #fff; }
 
         .cell-check {
-            font-size: 14px;
+            font-size: 13px;
             margin-bottom: 2px;
             display: none;
         }
@@ -350,7 +374,7 @@
         .bingo-cell.marked .cell-check { display: block; }
 
         .cell-initials {
-            font-size: 7px;
+            font-size: 8px;
             font-family: 'DM Mono', monospace;
             color: var(--pink-light);
             margin-top: 2px;
@@ -598,7 +622,7 @@
 <div id="start-screen">
     <div class="logo-mark">🎯</div>
     <h1>Pitch Bingo</h1>
-    <p class="subtitle">FY27 Revenue Summit · Miami · March 4</p>
+    <p class="subtitle">FY27 Revenue Summit · Miami · March 3</p>
 
     <div class="input-group">
         <label>Your Name</label>
@@ -608,26 +632,25 @@
     <button class="btn-primary" onclick="startGame()">Start Playing</button>
 
     <div class="pitch-reminder">
-        <h3>🎤 The 90-Second Pitch</h3>
-        <div class="pitch-step">
-            <div class="step-num">1</div>
-            <p><strong>Hook</strong> — Industry pain or stat</p>
-        </div>
-        <div class="pitch-step">
-            <div class="step-num">2</div>
-            <p><strong>Problem</strong> — What's broken in hiring</p>
-        </div>
-        <div class="pitch-step">
-            <div class="step-num">3</div>
-            <p><strong>Solution</strong> — Hirevue's approach</p>
-        </div>
-        <div class="pitch-step">
-            <div class="step-num">4</div>
-            <p><strong>Value</strong> — ROI / outcome</p>
-        </div>
-        <div class="pitch-step">
-            <div class="step-num">5</div>
-            <p><strong>Close</strong> — Confidence + next step</p>
+        <h3>🎤 The Hirevue Elevator Pitch</h3>
+        <p class="pitch-oneliner">"Hirevue helps companies make confident talent decisions with technology that reveals proven skills and capabilities."</p>
+    </div>
+
+    <div class="pillars-card">
+        <h3>Our Pillars</h3>
+        <div class="pillars-grid">
+            <div class="pillar" style="background: #5c2d91;">
+                <span>Transparent<br>& Trusted</span>
+            </div>
+            <div class="pillar" style="background: #E31C79;">
+                <span>Human<br>Centered</span>
+            </div>
+            <div class="pillar" style="background: #4f6bff;">
+                <span>Evidence<br>Led</span>
+            </div>
+            <div class="pillar" style="background: #5c2d91;">
+                <span>Predictive<br>at Scale</span>
+            </div>
         </div>
     </div>
 </div>
@@ -688,15 +711,11 @@
             <h3>🏆 Prizes</h3>
             <div class="prize-row">
                 <span class="prize-label">First 5 Bingos</span>
-                <span class="prize-amount">$100 Awardco</span>
+                <span class="prize-amount">$100 Awardco each</span>
             </div>
             <div class="prize-row">
-                <span class="prize-label">All other Bingos</span>
-                <span class="prize-amount">$500 Drawing</span>
-            </div>
-            <div class="prize-row">
-                <span class="prize-label">Most Creative Pitch Story</span>
-                <span class="prize-amount">$50 Awardco</span>
+                <span class="prize-label">Everyone on the leaderboard</span>
+                <span class="prize-amount">Entered to win 1 of 5 $100 Awardco</span>
             </div>
         </div>
 
@@ -759,7 +778,7 @@ const ALL_SQUARES = [
     // Situational / Fun
     "Pitch during\na break",
     "Someone wearing\nHirevue swag",
-    "Pitch at the\nfishing excursion",
+    "Someone you sat\nnext to at\na session",
 ];
 
 // ══════════════════════════════════════════════
