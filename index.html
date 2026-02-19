@@ -761,24 +761,24 @@ const ALL_SQUARES = [
     "Someone you've\nnever met before",
     "Someone from\na different region",
     "Someone who\njoined in FY26",
-    "Someone you've\nonly met on Slack",
+    "A Slack-only\nconnection",
     "A leader\nor manager",
-    "Someone you've\ncollaborated with\non a deal or account",
     // Regional
     "Someone\nfrom APAC",
     "Someone\nfrom EMEA",
     "Someone from\nNorth America",
-    "Someone that\nspeaks another\nlanguage",
+    "A multilingual\ncolleague",
     // Tenure
-    "Someone at\nHirevue 5+ years",
-    "Someone at\nHirevue less than\n5 years",
+    "Hirevue veteran\n(5+ years)",
+    "Hirevue newbie\n(under 5 yrs)",
     "Someone at\nHirevue 3+ years",
-    // Exec
-    "A Hirevue\nExecutive",
     // Situational / Fun
-    "Pitch during\na break",
     "Someone wearing\nHirevue swag",
-    "Someone you sat\nnext to at\na session",
+    "A hotel\nstaff member",
+    // Hyper-specific
+    "Someone who\nplays an instrument",
+    "Someone who's run\na marathon or\nhalf marathon",
+    "Someone who has\na pet at home",
 ];
 
 // ══════════════════════════════════════════════
@@ -956,6 +956,19 @@ function closeModal() {
 function confirmMark() {
     const initials = document.getElementById('modal-input').value.trim();
     if (!initials) { alert('Please enter initials or a name.'); return; }
+
+    // Check if this name has already been used on another square
+    const alreadyUsed = state.card.some((cell, i) => 
+        i !== pendingCellIndex && 
+        cell.marked && 
+        !cell.isFree && 
+        cell.initials.toLowerCase() === initials.toLowerCase()
+    );
+
+    if (alreadyUsed) {
+        alert(`"${initials}" has already been used on another square!\n\nEach person can only sign off once — find someone new!`);
+        return;
+    }
 
     state.card[pendingCellIndex].marked = true;
     state.card[pendingCellIndex].initials = initials;
