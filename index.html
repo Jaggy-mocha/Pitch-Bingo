@@ -687,7 +687,7 @@
     <div class="tab-content active" id="tab-card">
         <div class="bingo-banner" id="bingo-banner">
             <h2>🎉 BINGO!</h2>
-            <p id="bingo-message">You got a bingo! Submit to claim your prize.</p>
+            <p id="bingo-message">You got a bingo! Submit to enter the prize drawing.</p>
         </div>
 
         <div class="bingo-header">
@@ -909,15 +909,15 @@ function renderGrid() {
         const isBlackout = marked === total;
         document.getElementById('bingo-message').textContent = isBlackout
             ? '🏆 BLACKOUT! You completed every square!'
-            : `You have ${state.winningLines.length} bingo${state.winningLines.length > 1 ? 's' : ''}! Submit to claim your prize.`;
+            : `You have ${state.winningLines.length} bingo${state.winningLines.length > 1 ? 's' : ''}! Submit to enter the prize drawing.`;
 
         if (!state.submitted) {
             submitBtn.disabled = false;
-            hint.textContent = 'Show your submission at the Closing Session (4:00 PM)';
+            hint.textContent = 'Submit to enter the prize drawing!';
         } else {
             submitBtn.disabled = true;
             submitBtn.textContent = '✅ Submitted!';
-            hint.textContent = 'See you at the Closing Session at 4:00 PM';
+            hint.textContent = 'See you at the Closing Session at 4:00 PM 🏆';
         }
     } else {
         banner.classList.remove('show');
@@ -1023,8 +1023,8 @@ function refreshLeaderboard() {
         .then(csv => {
             const rows = csv.trim().split('\n').slice(1)
                 .map(r => r.split(','))
-                .filter(r => r[1] && r[1].trim())
-                .map((r, i) => ({ rank: i + 1, name: r[1].trim() }));
+                .filter(r => r[2] && r[2].trim())
+                .map((r, i) => ({ rank: i + 1, name: r[2].trim().replace(/"/g, '') }));
             renderLB(rows);
         })
         .catch(() => {
