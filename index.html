@@ -995,22 +995,18 @@ document.getElementById('modal-input')?.addEventListener('keydown', e => {
 // SUBMIT
 // ══════════════════════════════════════════════
 function submitBingo() {
-    const marked = state.card.filter(c => c.marked && !c.isFree).length;
-
-    // Open Google Form with name pre-filled
     const FORM_URL = 'https://forms.gle/P7NnZnPrMkfEMZTp8';
-    const formUrl = `${FORM_URL}?usp=pp_url&entry.1=` + encodeURIComponent(state.playerName);
     
     state.submitted = true;
     saveState();
     renderGrid();
-
     launchConfetti();
+
+    setTimeout(() => {
+        window.location.href = FORM_URL;
+    }, 2000);
     
-    // Open the form
-    window.open(FORM_URL, '_blank');
-    
-    alert(`🎉 BINGO! Nice work ${state.playerName.split(' ')[0]}!\n\nA form just opened to register your bingo. Just submit your name and you're entered!\n\nSee you at the Closing Session at 4:00 PM 🏆`);
+    alert(`🎉 BINGO! Nice work ${state.playerName.split(' ')[0]}!\n\nYou'll be taken to a quick form to register your bingo. Just enter your name and submit!\n\nSee you at the Closing Session at 4:00 PM 🏆`);
 }
 
 // ══════════════════════════════════════════════
