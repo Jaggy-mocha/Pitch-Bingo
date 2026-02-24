@@ -996,62 +996,43 @@ document.getElementById('modal-input')?.addEventListener('keydown', e => {
 // ══════════════════════════════════════════════
 function submitBingo() {
     const marked = state.card.filter(c => c.marked && !c.isFree).length;
-    const isBlackout = marked === state.card.filter(c => !c.isFree).length;
 
-    // Google Form submission — update FORM_URL and entry IDs when ready
-    const FORM_URL = 'YOUR_GOOGLE_FORM_URL_HERE';
-    const params = new URLSearchParams({
-        'entry.NAME': state.playerName,
-        'entry.COMPLETED': marked,
-        'entry.BINGOS': state.winningLines.length,
-        'entry.BLACKOUT': isBlackout ? 'Yes' : 'No',
-        'entry.TIMESTAMP': new Date().toISOString(),
-    });
-
-    // Attempt form submission (will silently fail if URL not configured)
-    if (FORM_URL !== 'YOUR_GOOGLE_FORM_URL_HERE') {
-        fetch(`${FORM_URL}?${params.toString()}`, { method: 'POST', mode: 'no-cors' }).catch(() => {});
-    }
-
+    // Open Google Form with name pre-filled
+    const FORM_URL = 'https://forms.gle/P7NnZnPrMkfEMZTp8';
+    const formUrl = `${FORM_URL}?usp=pp_url&entry.1=` + encodeURIComponent(state.playerName);
+    
     state.submitted = true;
     saveState();
     renderGrid();
 
     launchConfetti();
-    alert(`🎉 Submitted! You have ${state.winningLines.length} bingo${state.winningLines.length > 1 ? 's' : ''} and ${marked} squares marked.\n\nBring this screen to Walker at the Closing Session (4:00 PM) to claim your prize!`);
+    
+    // Open the form
+    window.open(FORM_URL, '_blank');
+    
+    alert(`🎉 BINGO! Nice work ${state.playerName.split(' ')[0]}!\n\nA form just opened to register your bingo. Just submit your name and you're entered!\n\nSee you at the Closing Session at 4:00 PM 🏆`);
 }
 
 // ══════════════════════════════════════════════
 // LEADERBOARD (reads from Google Sheet publish)
 // ══════════════════════════════════════════════
 function refreshLeaderboard() {
-    const SHEET_URL = 'YOUR_PUBLISHED_SHEET_CSV_URL_HERE';
+    const SHEET_ID = '1JhnW5fyKfBAZeWENZXexqpMNr8rjKi9nmb2tKi3uss0';
+    const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
     const list = document.getElementById('leaderboard-list');
-
-    // If not configured, show placeholder with current player
-    if (SHEET_URL === 'YOUR_PUBLISHED_SHEET_CSV_URL_HERE') {
-        const entries = JSON.parse(localStorage.getItem('lb_entries') || '[]');
-        if (entries.length === 0) {
-            list.innerHTML = '<div class="lb-empty">No submissions yet — be the first!</div>';
-        } else {
-            renderLB(entries);
-        }
-        return;
-    }
 
     list.innerHTML = '<div class="lb-empty">Loading...</div>';
     fetch(SHEET_URL)
         .then(r => r.text())
         .then(csv => {
-            const rows = csv.trim().split('\n').slice(1).map(r => r.split(','));
-            const entries = rows.map(r => ({
-                name: r[0], completed: parseInt(r[1]||0),
-                bingos: parseInt(r[2]||0), blackout: r[3]==='Yes'
-            })).sort((a,b) => b.blackout - a.blackout || b.bingos - a.bingos || b.completed - a.completed);
-            renderLB(entries);
+            const rows = csv.trim().split('\n').slice(1)
+                .map(r => r.split(','))
+                .filter(r => r[1] && r[1].trim())
+                .map((r, i) => ({ rank: i + 1, name: r[1].trim() }));
+            renderLB(rows);
         })
         .catch(() => {
-            list.innerHTML = '<div class="lb-empty">Could not load leaderboard. Check back later!</div>';
+            list.innerHTML = '<div class="lb-empty">Could not load leaderboard — check your connection and try again.</div>';
         });
 }
 
@@ -1064,14 +1045,14 @@ function renderLB(entries) {
     list.innerHTML = entries.map((e, i) => {
         const isYou = e.name.toLowerCase() === state.playerName.toLowerCase();
         const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i+1}`;
+        const prize = i < 5 ? '💰 $100 Awardco' : '🎟️ In the drawing';
         return `
             <div class="lb-row ${isYou ? 'you' : ''}">
-                <div class="lb-rank ${i < 3 ? 'top' : ''}">${medal}</div>
+                <div class="lb-rank ${i < 5 ? 'top' : ''}">${medal}</div>
                 <div class="lb-info">
                     <div class="lb-name">${e.name}${isYou ? ' 👈 You' : ''}</div>
-                    <div class="lb-meta">${e.bingos} bingo${e.bingos!==1?'s':''} · ${e.completed} squares${e.blackout?' · 🏆 BLACKOUT':''}</div>
+                    <div class="lb-meta">${prize}</div>
                 </div>
-                <div class="lb-score">${e.completed}/24</div>
             </div>`;
     }).join('');
 }
